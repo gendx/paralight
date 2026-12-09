@@ -921,7 +921,7 @@ mod test {
     #[cfg(feature = "default-thread-pool")]
     use crate::iter::source::{ExactParallelSourceExt, IntoExactParallelRefSource};
     #[cfg(feature = "default-thread-pool")]
-    use crate::threads::{CpuPinningPolicy, RangeStrategy, ThreadCount, ThreadPoolBuilder};
+    use crate::threads::ThreadPoolBuilder;
     #[cfg(feature = "default-thread-pool")]
     use std::ops::ControlFlow;
 
@@ -1149,12 +1149,7 @@ mod test {
     #[cfg(feature = "default-thread-pool")]
     #[test]
     fn test_pipeline() {
-        let mut thread_pool = ThreadPoolBuilder {
-            num_threads: ThreadCount::AvailableParallelism,
-            range_strategy: RangeStrategy::WorkStealing,
-            cpu_pinning: CpuPinningPolicy::No,
-        }
-        .build();
+        let mut thread_pool = ThreadPoolBuilder::default().build();
 
         let input = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
         let sum = pipeline(
@@ -1171,12 +1166,7 @@ mod test {
     #[test]
     #[expect(clippy::bool_assert_comparison)]
     fn test_short_circuiting_pipeline() {
-        let mut thread_pool = ThreadPoolBuilder {
-            num_threads: ThreadCount::AvailableParallelism,
-            range_strategy: RangeStrategy::WorkStealing,
-            cpu_pinning: CpuPinningPolicy::No,
-        }
-        .build();
+        let mut thread_pool = ThreadPoolBuilder::default().build();
 
         let input = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
         let any_even = short_circuiting_pipeline(
@@ -1198,12 +1188,7 @@ mod test {
     #[cfg(all(feature = "nightly", feature = "default-thread-pool"))]
     #[test]
     fn test_try_short_circuiting_pipeline() {
-        let mut thread_pool = ThreadPoolBuilder {
-            num_threads: ThreadCount::AvailableParallelism,
-            range_strategy: RangeStrategy::WorkStealing,
-            cpu_pinning: CpuPinningPolicy::No,
-        }
-        .build();
+        let mut thread_pool = ThreadPoolBuilder::default().build();
 
         let input = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
         let any_even = try_short_circuiting_pipeline(

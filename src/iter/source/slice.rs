@@ -26,12 +26,7 @@ use std::marker::PhantomData;
 /// ```
 /// # use paralight::iter::SliceParallelSource;
 /// # use paralight::prelude::*;
-/// # let mut thread_pool = ThreadPoolBuilder {
-/// #     num_threads: ThreadCount::AvailableParallelism,
-/// #     range_strategy: RangeStrategy::WorkStealing,
-/// #     cpu_pinning: CpuPinningPolicy::No,
-/// # }
-/// # .build();
+/// # let mut thread_pool = ThreadPoolBuilder::default().build();
 /// let input = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 /// let iter: SliceParallelSource<_> = input.par_iter();
 /// let sum = iter.with_thread_pool(&mut thread_pool).sum::<i32>();
@@ -46,12 +41,7 @@ use std::marker::PhantomData;
 /// # use paralight::prelude::*;
 /// use std::cell::Cell;
 ///
-/// # let mut thread_pool = ThreadPoolBuilder {
-/// #     num_threads: ThreadCount::AvailableParallelism,
-/// #     range_strategy: RangeStrategy::WorkStealing,
-/// #     cpu_pinning: CpuPinningPolicy::No,
-/// # }
-/// # .build();
+/// # let mut thread_pool = ThreadPoolBuilder::default().build();
 /// let input = [Cell::new(1), Cell::new(2), Cell::new(3), Cell::new(4)];
 /// let iter: SliceParallelSource<_> = input.par_iter();
 /// ```
@@ -125,12 +115,7 @@ impl<'data, T: Sync> SimpleExactSourceDescriptor for SliceSourceDescriptor<'data
 /// ```
 /// # use paralight::iter::MutSliceParallelSource;
 /// # use paralight::prelude::*;
-/// # let mut thread_pool = ThreadPoolBuilder {
-/// #     num_threads: ThreadCount::AvailableParallelism,
-/// #     range_strategy: RangeStrategy::WorkStealing,
-/// #     cpu_pinning: CpuPinningPolicy::No,
-/// # }
-/// # .build();
+/// # let mut thread_pool = ThreadPoolBuilder::default().build();
 /// let mut values = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 /// let iter: MutSliceParallelSource<_> = values.par_iter_mut();
 /// iter.with_thread_pool(&mut thread_pool)
@@ -146,12 +131,7 @@ impl<'data, T: Sync> SimpleExactSourceDescriptor for SliceSourceDescriptor<'data
 /// # use paralight::prelude::*;
 /// use std::rc::Rc;
 ///
-/// # let mut thread_pool = ThreadPoolBuilder {
-/// #     num_threads: ThreadCount::AvailableParallelism,
-/// #     range_strategy: RangeStrategy::WorkStealing,
-/// #     cpu_pinning: CpuPinningPolicy::No,
-/// # }
-/// # .build();
+/// # let mut thread_pool = ThreadPoolBuilder::default().build();
 /// let mut values = [Rc::new(1), Rc::new(2), Rc::new(3), Rc::new(4)];
 /// let iter: MutSliceParallelSource<_> = values.par_iter_mut();
 /// ```

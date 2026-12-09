@@ -26,12 +26,7 @@ use std::collections::VecDeque;
 /// # use paralight::iter::VecDequeRefParallelSource;
 /// # use paralight::prelude::*;
 /// # use std::collections::VecDeque;
-/// # let mut thread_pool = ThreadPoolBuilder {
-/// #     num_threads: ThreadCount::AvailableParallelism,
-/// #     range_strategy: RangeStrategy::WorkStealing,
-/// #     cpu_pinning: CpuPinningPolicy::No,
-/// # }
-/// # .build();
+/// # let mut thread_pool = ThreadPoolBuilder::default().build();
 /// let input: VecDeque<_> = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].into_iter().collect();
 /// let iter: VecDequeRefParallelSource<_> = input.par_iter();
 /// let sum = iter.with_thread_pool(&mut thread_pool).sum::<i32>();
@@ -46,12 +41,7 @@ use std::collections::VecDeque;
 /// # use std::collections::VecDeque;
 /// use std::cell::Cell;
 ///
-/// # let mut thread_pool = ThreadPoolBuilder {
-/// #     num_threads: ThreadCount::AvailableParallelism,
-/// #     range_strategy: RangeStrategy::WorkStealing,
-/// #     cpu_pinning: CpuPinningPolicy::No,
-/// # }
-/// # .build();
+/// # let mut thread_pool = ThreadPoolBuilder::default().build();
 /// let input: VecDeque<_> = [Cell::new(1), Cell::new(2), Cell::new(3), Cell::new(4)]
 ///     .into_iter()
 ///     .collect();
@@ -101,12 +91,7 @@ unsafe impl<'data, T> RewindableSource for VecDequeRefParallelSource<'data, T> {
 /// # use paralight::iter::VecDequeRefMutParallelSource;
 /// # use paralight::prelude::*;
 /// # use std::collections::VecDeque;
-/// # let mut thread_pool = ThreadPoolBuilder {
-/// #     num_threads: ThreadCount::AvailableParallelism,
-/// #     range_strategy: RangeStrategy::WorkStealing,
-/// #     cpu_pinning: CpuPinningPolicy::No,
-/// # }
-/// # .build();
+/// # let mut thread_pool = ThreadPoolBuilder::default().build();
 /// let mut values: VecDeque<_> = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].into_iter().collect();
 /// let iter: VecDequeRefMutParallelSource<_> = values.par_iter_mut();
 /// iter.with_thread_pool(&mut thread_pool)
@@ -127,12 +112,7 @@ unsafe impl<'data, T> RewindableSource for VecDequeRefParallelSource<'data, T> {
 /// # use std::collections::VecDeque;
 /// use std::rc::Rc;
 ///
-/// # let mut thread_pool = ThreadPoolBuilder {
-/// #     num_threads: ThreadCount::AvailableParallelism,
-/// #     range_strategy: RangeStrategy::WorkStealing,
-/// #     cpu_pinning: CpuPinningPolicy::No,
-/// # }
-/// # .build();
+/// # let mut thread_pool = ThreadPoolBuilder::default().build();
 /// let mut values: VecDeque<_> = [Rc::new(1), Rc::new(2), Rc::new(3), Rc::new(4)]
 ///     .into_iter()
 ///     .collect();

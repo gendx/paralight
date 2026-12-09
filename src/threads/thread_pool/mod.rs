@@ -70,7 +70,35 @@ pub struct ThreadPoolBuilder {
     pub cpu_pinning: CpuPinningPolicy,
 }
 
+impl Default for ThreadPoolBuilder {
+    fn default() -> Self {
+        Self {
+            num_threads: ThreadCount::AvailableParallelism,
+            range_strategy: RangeStrategy::WorkStealing,
+            cpu_pinning: CpuPinningPolicy::No,
+        }
+    }
+}
+
 impl ThreadPoolBuilder {
+    /// Sets the number of worker threads.
+    pub fn num_threads(mut self, num_threads: ThreadCount) -> Self {
+        self.num_threads = num_threads;
+        self
+    }
+
+    /// Sets the range strategy.
+    pub fn range_strategy(mut self, range_strategy: RangeStrategy) -> Self {
+        self.range_strategy = range_strategy;
+        self
+    }
+
+    /// Sets the CPU pinning policy.
+    pub fn cpu_pinning(mut self, cpu_pinning: CpuPinningPolicy) -> Self {
+        self.cpu_pinning = cpu_pinning;
+        self
+    }
+
     /// Spawns a thread pool.
     ///
     /// ```
@@ -571,12 +599,9 @@ mod test {
 
     #[test]
     fn test_build_thread_pool_available_parallelism() {
-        let mut thread_pool = ThreadPoolBuilder {
-            num_threads: ThreadCount::AvailableParallelism,
-            range_strategy: RangeStrategy::Fixed,
-            cpu_pinning: CpuPinningPolicy::No,
-        }
-        .build();
+        let mut thread_pool = ThreadPoolBuilder::default()
+            .num_threads(ThreadCount::AvailableParallelism)
+            .build();
 
         let input = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
         let sum = input
@@ -589,12 +614,24 @@ mod test {
 
     #[test]
     fn test_build_thread_pool_fixed_thread_count() {
-        let mut thread_pool = ThreadPoolBuilder {
-            num_threads: ThreadCount::try_from(4).unwrap(),
-            range_strategy: RangeStrategy::Fixed,
-            cpu_pinning: CpuPinningPolicy::No,
-        }
-        .build();
+        let mut thread_pool = ThreadPoolBuilder::default()
+            .num_threads(ThreadCount::try_from(4).unwrap())
+            .build();
+
+        let input = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+        let sum = input
+            .par_iter()
+            .with_thread_pool(&mut thread_pool)
+            .sum::<i32>();
+
+        assert_eq!(sum, 5 * 11);
+    }
+
+    #[test]
+    fn test_build_thread_pool_cpu_pinning_no() {
+        let mut thread_pool = ThreadPoolBuilder::default()
+            .cpu_pinning(CpuPinningPolicy::No)
+            .build();
 
         let input = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
         let sum = input
@@ -607,12 +644,9 @@ mod test {
 
     #[test]
     fn test_build_thread_pool_cpu_pinning_if_supported() {
-        let mut thread_pool = ThreadPoolBuilder {
-            num_threads: ThreadCount::AvailableParallelism,
-            range_strategy: RangeStrategy::Fixed,
-            cpu_pinning: CpuPinningPolicy::IfSupported,
-        }
-        .build();
+        let mut thread_pool = ThreadPoolBuilder::default()
+            .cpu_pinning(CpuPinningPolicy::IfSupported)
+            .build();
 
         let input = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
         let sum = input
@@ -635,12 +669,9 @@ mod test {
     ))]
     #[test]
     fn test_build_thread_pool_cpu_pinning_always() {
-        let mut thread_pool = ThreadPoolBuilder {
-            num_threads: ThreadCount::AvailableParallelism,
-            range_strategy: RangeStrategy::Fixed,
-            cpu_pinning: CpuPinningPolicy::Always,
-        }
-        .build();
+        let mut thread_pool = ThreadPoolBuilder::default()
+            .cpu_pinning(CpuPinningPolicy::Always)
+            .build();
 
         let input = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
         let sum = input
@@ -664,34 +695,27 @@ mod test {
     #[test]
     #[should_panic = "Pinning threads to CPUs is not implemented on this platform."]
     fn test_build_thread_pool_cpu_pinning_always_not_supported() {
-        ThreadPoolBuilder {
-            num_threads: ThreadCount::AvailableParallelism,
-            range_strategy: RangeStrategy::Fixed,
-            cpu_pinning: CpuPinningPolicy::Always,
-        }
-        .build();
+        ThreadPoolBuilder::default()
+            .cpu_pinning(CpuPinningPolicy::Always)
+            .build();
     }
 
     #[test]
     fn test_num_threads() {
         for range_strategy in [RangeStrategy::Fixed, RangeStrategy::WorkStealing] {
-            let thread_pool = ThreadPoolBuilder {
-                num_threads: ThreadCount::AvailableParallelism,
-                range_strategy,
-                cpu_pinning: CpuPinningPolicy::No,
-            }
-            .build();
+            let thread_pool = ThreadPoolBuilder::default()
+                .num_threads(ThreadCount::AvailableParallelism)
+                .range_strategy(range_strategy)
+                .build();
             assert_eq!(
                 thread_pool.num_threads(),
                 std::thread::available_parallelism().unwrap()
             );
 
-            let thread_pool = ThreadPoolBuilder {
-                num_threads: ThreadCount::try_from(4).unwrap(),
-                range_strategy,
-                cpu_pinning: CpuPinningPolicy::No,
-            }
-            .build();
+            let thread_pool = ThreadPoolBuilder::default()
+                .num_threads(ThreadCount::try_from(4).unwrap())
+                .range_strategy(range_strategy)
+                .build();
             assert_eq!(
                 thread_pool.num_threads(),
                 NonZeroUsize::try_from(4).unwrap()

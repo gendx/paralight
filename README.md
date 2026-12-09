@@ -136,12 +136,7 @@ but be mindful of this.
 ```rust,should_panic
 use paralight::prelude::*;
 
-let mut thread_pool = ThreadPoolBuilder {
-    num_threads: ThreadCount::AvailableParallelism,
-    range_strategy: RangeStrategy::WorkStealing,
-    cpu_pinning: CpuPinningPolicy::No,
-}
-.build();
+let mut thread_pool = ThreadPoolBuilder::default().build();
 
 let s = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j']
     .par_iter()
@@ -221,14 +216,7 @@ use std::sync::{LazyLock, Mutex};
 
 // A static thread pool protected by a mutex.
 static THREAD_POOL: LazyLock<Mutex<ThreadPool>> = LazyLock::new(|| {
-    Mutex::new(
-        ThreadPoolBuilder {
-            num_threads: ThreadCount::AvailableParallelism,
-            range_strategy: RangeStrategy::WorkStealing,
-            cpu_pinning: CpuPinningPolicy::No,
-        }
-        .build(),
-    )
+    Mutex::new(ThreadPoolBuilder::default().build())
 });
 
 let items = (0..100).collect::<Vec<_>>();
@@ -256,14 +244,7 @@ thread pool.
 # use std::sync::{LazyLock, Mutex};
 #
 # static THREAD_POOL: LazyLock<Mutex<ThreadPool>> = LazyLock::new(|| {
-#     Mutex::new(
-#         ThreadPoolBuilder {
-#             num_threads: ThreadCount::AvailableParallelism,
-#             range_strategy: RangeStrategy::WorkStealing,
-#             cpu_pinning: CpuPinningPolicy::No,
-#         }
-#         .build(),
-#     )
+#     Mutex::new(ThreadPoolBuilder::default().build())
 # });
 let matrix = (0..100)
     .map(|i| (0..100).map(|j| i + j).collect::<Vec<_>>())
@@ -342,12 +323,9 @@ with more than [`u32::MAX`](u32::MAX) elements are currently not supported.
 ```rust,should_panic
 use paralight::prelude::*;
 
-let mut thread_pool = ThreadPoolBuilder {
-    num_threads: ThreadCount::AvailableParallelism,
-    range_strategy: RangeStrategy::WorkStealing,
-    cpu_pinning: CpuPinningPolicy::No,
-}
-.build();
+let mut thread_pool = ThreadPoolBuilder::default()
+    .range_strategy(RangeStrategy::WorkStealing)
+    .build();
 
 let _sum = (0..5_000_000_000_usize)
     .into_par_iter()

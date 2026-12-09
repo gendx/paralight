@@ -36,12 +36,7 @@ use std::mem::MaybeUninit;
 /// ```
 /// # use paralight::iter::ArrayParallelSource;
 /// # use paralight::prelude::*;
-/// # let mut thread_pool = ThreadPoolBuilder {
-/// #     num_threads: ThreadCount::AvailableParallelism,
-/// #     range_strategy: RangeStrategy::WorkStealing,
-/// #     cpu_pinning: CpuPinningPolicy::No,
-/// # }
-/// # .build();
+/// # let mut thread_pool = ThreadPoolBuilder::default().build();
 /// let input = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 /// let iter: ArrayParallelSource<_, 10> = input.into_par_iter();
 /// let sum = iter.with_thread_pool(&mut thread_pool).sum::<i32>();
@@ -56,12 +51,7 @@ use std::mem::MaybeUninit;
 /// # use paralight::prelude::*;
 /// use std::rc::Rc;
 ///
-/// # let mut thread_pool = ThreadPoolBuilder {
-/// #     num_threads: ThreadCount::AvailableParallelism,
-/// #     range_strategy: RangeStrategy::WorkStealing,
-/// #     cpu_pinning: CpuPinningPolicy::No,
-/// # }
-/// # .build();
+/// # let mut thread_pool = ThreadPoolBuilder::default().build();
 /// let input = [Rc::new(1), Rc::new(2), Rc::new(3), Rc::new(4)];
 /// let iter: ArrayParallelSource<_, 4> = input.into_par_iter();
 /// ```

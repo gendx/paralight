@@ -19,12 +19,7 @@ use super::{ExactParallelSource, ExactSourceDescriptor, SourceCleanup};
 /// # use paralight::prelude::*;
 /// use std::array;
 ///
-/// # let mut thread_pool = ThreadPoolBuilder {
-/// #     num_threads: ThreadCount::AvailableParallelism,
-/// #     range_strategy: RangeStrategy::WorkStealing,
-/// #     cpu_pinning: CpuPinningPolicy::No,
-/// # }
-/// # .build();
+/// # let mut thread_pool = ThreadPoolBuilder::default().build();
 /// // arrays[0] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
 /// // arrays[1] = [10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
 /// // ...
@@ -53,12 +48,7 @@ where
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let left = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
     /// let right = [11, 12, 13, 14, 15, 16, 17, 18, 19, 20];
     ///
@@ -74,12 +64,7 @@ where
     ///
     /// ```should_panic
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let left = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
     /// let right = [11, 12, 13, 14, 15];
     ///
@@ -99,12 +84,7 @@ where
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let left = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
     /// let right = [11, 12, 13, 14, 15];
     ///
@@ -129,12 +109,7 @@ where
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let left = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
     /// let right = [11, 12, 13, 14, 15];
     ///

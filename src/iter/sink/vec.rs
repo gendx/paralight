@@ -47,12 +47,7 @@ impl<T: Send> FromExactParallelSink for Vec<T> {
 /// # use paralight::prelude::*;
 /// use std::ops::Deref;
 ///
-/// # let mut thread_pool = ThreadPoolBuilder {
-/// #     num_threads: ThreadCount::AvailableParallelism,
-/// #     range_strategy: RangeStrategy::WorkStealing,
-/// #     cpu_pinning: CpuPinningPolicy::No,
-/// # }
-/// # .build();
+/// # let mut thread_pool = ThreadPoolBuilder::default().build();
 /// let boxed_slice: Box<[_]> = (1..=10)
 ///     .into_par_iter()
 ///     .with_thread_pool(&mut thread_pool)
@@ -76,12 +71,7 @@ impl<T: Send> FromExactParallelSink for Box<[T]> {
 /// # use paralight::prelude::*;
 /// use std::collections::VecDeque;
 ///
-/// # let mut thread_pool = ThreadPoolBuilder {
-/// #     num_threads: ThreadCount::AvailableParallelism,
-/// #     range_strategy: RangeStrategy::WorkStealing,
-/// #     cpu_pinning: CpuPinningPolicy::No,
-/// # }
-/// # .build();
+/// # let mut thread_pool = ThreadPoolBuilder::default().build();
 /// let vec_deque: VecDeque<_> = (1..=10)
 ///     .into_par_iter()
 ///     .with_thread_pool(&mut thread_pool)
@@ -115,12 +105,7 @@ impl<T: Send> FromExactParallelSink for VecDeque<T> {
 ///
 /// ```
 /// # use paralight::prelude::*;
-/// # let mut thread_pool = ThreadPoolBuilder {
-/// #     num_threads: ThreadCount::AvailableParallelism,
-/// #     range_strategy: RangeStrategy::WorkStealing,
-/// #     cpu_pinning: CpuPinningPolicy::No,
-/// # }
-/// # .build();
+/// # let mut thread_pool = ThreadPoolBuilder::default().build();
 /// let vec: Vec<_> = (1..=10)
 ///     .into_par_iter()
 ///     .with_thread_pool(&mut thread_pool)
@@ -134,12 +119,7 @@ impl<T: Send> FromExactParallelSink for VecDeque<T> {
 /// # use paralight::prelude::*;
 /// use std::rc::Rc;
 ///
-/// # let mut thread_pool = ThreadPoolBuilder {
-/// #     num_threads: ThreadCount::AvailableParallelism,
-/// #     range_strategy: RangeStrategy::WorkStealing,
-/// #     cpu_pinning: CpuPinningPolicy::No,
-/// # }
-/// # .build();
+/// # let mut thread_pool = ThreadPoolBuilder::default().build();
 /// let vec: Vec<Rc<_>> = (1..=10)
 ///     .into_par_iter()
 ///     .map(Rc::new)

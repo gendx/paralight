@@ -47,12 +47,7 @@ impl<T: Send, const N: usize> FromExactParallelSink for [T; N] {
 ///
 /// ```
 /// # use paralight::prelude::*;
-/// # let mut thread_pool = ThreadPoolBuilder {
-/// #     num_threads: ThreadCount::AvailableParallelism,
-/// #     range_strategy: RangeStrategy::WorkStealing,
-/// #     cpu_pinning: CpuPinningPolicy::No,
-/// # }
-/// # .build();
+/// # let mut thread_pool = ThreadPoolBuilder::default().build();
 /// let array: [_; 10] = (1..=10)
 ///     .into_par_iter()
 ///     .with_thread_pool(&mut thread_pool)
@@ -67,12 +62,7 @@ impl<T: Send, const N: usize> FromExactParallelSink for [T; N] {
 /// # use paralight::prelude::*;
 /// use std::rc::Rc;
 ///
-/// # let mut thread_pool = ThreadPoolBuilder {
-/// #     num_threads: ThreadCount::AvailableParallelism,
-/// #     range_strategy: RangeStrategy::WorkStealing,
-/// #     cpu_pinning: CpuPinningPolicy::No,
-/// # }
-/// # .build();
+/// # let mut thread_pool = ThreadPoolBuilder::default().build();
 /// let array: [Rc<_>; 10] = (1..=10)
 ///     .into_par_iter()
 ///     .map(Rc::new)

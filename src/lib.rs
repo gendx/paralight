@@ -385,22 +385,16 @@ mod test {
     #[cfg(feature = "default-thread-pool")]
     all_parallelism_tests!(
         fixed,
-        ThreadPoolBuilder {
-            num_threads: ThreadCount::AvailableParallelism,
-            range_strategy: RangeStrategy::Fixed,
-            cpu_pinning: CpuPinningPolicy::No,
-        }
-        .build()
+        ThreadPoolBuilder::default()
+            .range_strategy(RangeStrategy::Fixed)
+            .build()
     );
     #[cfg(feature = "default-thread-pool")]
     all_parallelism_tests!(
         work_stealing,
-        ThreadPoolBuilder {
-            num_threads: ThreadCount::AvailableParallelism,
-            range_strategy: RangeStrategy::WorkStealing,
-            cpu_pinning: CpuPinningPolicy::No,
-        }
-        .build()
+        ThreadPoolBuilder::default()
+            .range_strategy(RangeStrategy::WorkStealing)
+            .build()
     );
     // TODO: Enable Miri once supported by Rayon and its dependencies: https://github.com/crossbeam-rs/crossbeam/issues/1181.
     #[cfg(all(feature = "rayon", not(miri)))]
@@ -1319,12 +1313,9 @@ mod test {
         #[cfg(all(not(miri), feature = "log"))]
         LazyLock::force(&ENV_LOGGER_INIT);
 
-        let mut thread_pool = ThreadPoolBuilder {
-            num_threads: ThreadCount::AvailableParallelism,
-            range_strategy: RangeStrategy::Fixed,
-            cpu_pinning: CpuPinningPolicy::No,
-        }
-        .build();
+        let mut thread_pool = ThreadPoolBuilder::default()
+            .range_strategy(RangeStrategy::Fixed)
+            .build();
 
         let sum = (0..u32::MAX as usize * 2)
             .into_par_iter()
@@ -1344,12 +1335,9 @@ mod test {
         #[cfg(all(not(miri), feature = "log"))]
         LazyLock::force(&ENV_LOGGER_INIT);
 
-        let mut thread_pool = ThreadPoolBuilder {
-            num_threads: ThreadCount::AvailableParallelism,
-            range_strategy: RangeStrategy::WorkStealing,
-            cpu_pinning: CpuPinningPolicy::No,
-        }
-        .build();
+        let mut thread_pool = ThreadPoolBuilder::default()
+            .range_strategy(RangeStrategy::WorkStealing)
+            .build();
 
         let sum = (0..u32::MAX as usize * 2)
             .into_par_iter()
@@ -4195,12 +4183,9 @@ mod test {
     #[cfg(feature = "default-thread-pool")]
     #[test]
     fn test_min_max_stability() {
-        let mut thread_pool = ThreadPoolBuilder {
-            num_threads: ThreadCount::AvailableParallelism,
-            range_strategy: RangeStrategy::Fixed,
-            cpu_pinning: CpuPinningPolicy::No,
-        }
-        .build();
+        let mut thread_pool = ThreadPoolBuilder::default()
+            .range_strategy(RangeStrategy::Fixed)
+            .build();
 
         let input = (0..INPUT_LEN).map(|_| 0).collect::<Vec<u64>>();
 
@@ -4229,12 +4214,9 @@ mod test {
     #[cfg(feature = "default-thread-pool")]
     #[test]
     fn test_min_max_by_stability() {
-        let mut thread_pool = ThreadPoolBuilder {
-            num_threads: ThreadCount::AvailableParallelism,
-            range_strategy: RangeStrategy::Fixed,
-            cpu_pinning: CpuPinningPolicy::No,
-        }
-        .build();
+        let mut thread_pool = ThreadPoolBuilder::default()
+            .range_strategy(RangeStrategy::Fixed)
+            .build();
 
         let input = (0..INPUT_LEN).map(|_| 0).collect::<Vec<u64>>();
         let cmp = |x: &&u64, y: &&u64| (**x % 2).cmp(&(**y % 2)).then(x.cmp(y));
@@ -4273,12 +4255,9 @@ mod test {
     #[cfg(feature = "default-thread-pool")]
     #[test]
     fn test_min_max_by_key_stability() {
-        let mut thread_pool = ThreadPoolBuilder {
-            num_threads: ThreadCount::AvailableParallelism,
-            range_strategy: RangeStrategy::Fixed,
-            cpu_pinning: CpuPinningPolicy::No,
-        }
-        .build();
+        let mut thread_pool = ThreadPoolBuilder::default()
+            .range_strategy(RangeStrategy::Fixed)
+            .build();
 
         let input = (0..=INPUT_LEN).map(|i| (i, 0)).collect::<Vec<(u64, u64)>>();
 

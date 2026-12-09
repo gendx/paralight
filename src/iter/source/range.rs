@@ -74,12 +74,7 @@ impl SimpleExactSourceDescriptor for RangeSourceDescriptor<usize> {
 /// ```
 /// # use paralight::iter::RangeParallelSource;
 /// # use paralight::prelude::*;
-/// # let mut thread_pool = ThreadPoolBuilder {
-/// #     num_threads: ThreadCount::AvailableParallelism,
-/// #     range_strategy: RangeStrategy::WorkStealing,
-/// #     cpu_pinning: CpuPinningPolicy::No,
-/// # }
-/// # .build();
+/// # let mut thread_pool = ThreadPoolBuilder::default().build();
 /// let iter: RangeParallelSource<usize> = (1..10).into_par_iter();
 /// let sum = iter.with_thread_pool(&mut thread_pool).sum::<usize>();
 /// assert_eq!(sum, 5 * 9);
@@ -178,12 +173,7 @@ unsafe impl<T: Copy> RewindableSource for RangeParallelSource<T> {}
 /// ```
 /// # use paralight::iter::RangeInclusiveParallelSource;
 /// # use paralight::prelude::*;
-/// # let mut thread_pool = ThreadPoolBuilder {
-/// #     num_threads: ThreadCount::AvailableParallelism,
-/// #     range_strategy: RangeStrategy::WorkStealing,
-/// #     cpu_pinning: CpuPinningPolicy::No,
-/// # }
-/// # .build();
+/// # let mut thread_pool = ThreadPoolBuilder::default().build();
 /// let iter: RangeInclusiveParallelSource<usize> = (1..=10).into_par_iter();
 /// let sum = iter.with_thread_pool(&mut thread_pool).sum::<usize>();
 /// assert_eq!(sum, 5 * 11);

@@ -202,12 +202,7 @@ pub trait ParallelIterator: Sized {
     /// ```
     /// # use paralight::prelude::*;
     /// # use std::ops::ControlFlow;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
     /// let first_even = input
     ///     .par_iter()
@@ -261,12 +256,7 @@ pub trait ParallelIterator: Sized {
     /// # use paralight::prelude::*;
     /// use std::iter::Sum;
     ///
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
     /// let sum = input
     ///     .par_iter()
@@ -314,12 +304,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
     ///
     /// let all_even = input
@@ -339,12 +324,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input: [i32; 0] = [];
     ///
     /// let all_empty = input
@@ -374,12 +354,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
     ///
     /// let any_even = input
@@ -399,12 +374,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input: [i32; 0] = [];
     ///
     /// let any_empty = input
@@ -444,12 +414,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     /// ```
     /// # use paralight::prelude::*;
     /// # use std::cmp::Ordering;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let lhs = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
     /// let rhs = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
     /// let ordering = (lhs.par_iter(), rhs.par_iter())
@@ -462,12 +427,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     /// ```
     /// # use paralight::prelude::*;
     /// # use std::cmp::Ordering;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let lhs = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
     /// let rhs = [10, 1, 2, 3, 4, 5, 6, 7, 8, 9];
     /// let ordering = (lhs.par_iter(), rhs.par_iter())
@@ -480,12 +440,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     /// ```
     /// # use paralight::prelude::*;
     /// # use std::cmp::Ordering;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let lhs = [10, 1, 2, 3, 4, 5, 6, 7, 8, 9];
     /// let rhs = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
     /// let ordering = (lhs.par_iter(), rhs.par_iter())
@@ -500,12 +455,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     /// ```
     /// # use paralight::prelude::*;
     /// # use std::cmp::Ordering;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let pairs: [(i32, i32); 0] = [];
     /// let ordering = pairs
     ///     .par_iter()
@@ -532,12 +482,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     /// ```
     /// # use paralight::prelude::*;
     /// # use std::cmp::Ordering;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// /// Compare every other item of the given slices.
     /// fn compare_even_indices(&lhs: &&[i32], &rhs: &&[i32]) -> Ordering {
     ///     lhs.iter().step_by(2).cmp(rhs.iter().step_by(2))
@@ -583,12 +528,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     /// ```
     /// # use paralight::prelude::*;
     /// # use std::cmp::Ordering;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let lhs = [
     ///     (1, "Lorem"),
     ///     (2, "ipsum"),
@@ -630,12 +570,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     /// ```
     /// # use paralight::prelude::*;
     /// # use std::cmp::Ordering;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let lhs = [(1, 1.0), (2, 2.0), (3, 3.0), (4, 4.0), (5, 5.0)];
     /// let rhs = [
     ///     (5, "Lorem"),
@@ -669,12 +604,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
     /// let collection: Vec<Vec<i32>> = input
     ///     .par_iter()
@@ -693,12 +623,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     /// ```
     /// # use paralight::prelude::*;
     /// # use std::collections::HashSet;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
     /// let collection: Vec<HashSet<i32>> = input
     ///     .par_iter()
@@ -739,12 +664,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let lhs = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
     /// let rhs = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
     /// let equal = (lhs.par_iter(), rhs.par_iter())
@@ -756,12 +676,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let lhs = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
     /// let rhs = [1, 2, 3, 42, 5, 6, 7, 8, 9, 10];
     /// let equal = (lhs.par_iter(), rhs.par_iter())
@@ -776,12 +691,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let lhs = [1.0, f64::NAN];
     /// let rhs = [1.0, f64::NAN];
     /// let equal = (lhs.par_iter(), rhs.par_iter())
@@ -796,12 +706,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let lhs: &[[i32; 2]] = &[[1, 2], [3, 4], [5, 6], [7, 8], [9, 10]];
     /// let rhs: &[&[i32]] = &[&[1, 2], &[3, 4], &[5, 6], &[7, 8], &[9, 10]];
     /// let equal = (lhs.par_iter(), rhs.par_iter())
@@ -815,12 +720,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let pairs: [(i32, i32); 0] = [];
     /// let eq_empty = pairs
     ///     .par_iter()
@@ -844,12 +744,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let lhs = [(1, 1.0), (2, 2.0), (3, 3.0), (4, 4.0), (5, 5.0)];
     /// let rhs = [(1, 6.0), (2, 7.0), (3, 8.0), (4, 9.0), (5, 10.0)];
     /// let equal = (lhs.par_iter(), rhs.par_iter())
@@ -883,12 +778,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let lhs = [(1, 1.0), (2, 2.0), (3, 3.0), (4, 4.0), (5, 5.0)];
     /// let rhs = [
     ///     (1, "Lorem"),
@@ -931,12 +821,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
     ///
     /// let four = input
@@ -986,12 +871,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
     ///
     /// let four = input
@@ -1058,12 +938,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = [
     ///     "Lorem",
     ///     "ipsum",
@@ -1117,12 +992,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = [
     ///     "Lorem",
     ///     "ipsum",
@@ -1194,12 +1064,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
     /// let collection: Vec<Vec<i32>> = input
     ///     .par_iter()
@@ -1258,12 +1123,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     /// # use paralight::prelude::*;
     /// # use std::collections::HashSet;
     /// # use std::sync::Mutex;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
     /// let set = Mutex::new(HashSet::new());
     /// input
@@ -1298,12 +1158,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     /// # use paralight::prelude::*;
     /// use rand::RngExt;
     ///
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let mut bits: [bool; 128] = [true; 128];
     /// bits.par_iter_mut()
     ///     .with_thread_pool(&mut thread_pool)
@@ -1342,12 +1197,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
     /// let double_sum = input
     ///     .par_iter()
@@ -1363,12 +1213,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     /// ```
     /// # use paralight::prelude::*;
     /// # use std::rc::Rc;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
     /// let sum = input
     ///     .par_iter()
@@ -1393,12 +1238,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
     /// let max = input.par_iter().with_thread_pool(&mut thread_pool).max();
     /// assert_eq!(max, Some(&10));
@@ -1432,12 +1272,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
     /// let max = input
     ///     .par_iter()
@@ -1483,12 +1318,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = ["ccc", "aaaaa", "dd", "e", "bbbb"];
     ///
     /// let max = input.par_iter().with_thread_pool(&mut thread_pool).max();
@@ -1520,12 +1350,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
     /// let min = input.par_iter().with_thread_pool(&mut thread_pool).min();
     /// assert_eq!(min, Some(&1));
@@ -1559,12 +1384,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
     /// let min = input
     ///     .par_iter()
@@ -1610,12 +1430,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = ["ccc", "aaaaa", "dd", "e", "bbbb"];
     ///
     /// let min = input.par_iter().with_thread_pool(&mut thread_pool).min();
@@ -1651,12 +1466,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     /// # use paralight::prelude::*;
     /// use paralight::iter::MinMaxResult;
     ///
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
     /// let minmax = input.par_iter().with_thread_pool(&mut thread_pool).minmax();
     /// assert_eq!(minmax, MinMaxResult::MinMax { min: &1, max: &10 });
@@ -1690,12 +1500,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     /// # use paralight::prelude::*;
     /// use paralight::iter::MinMaxResult;
     ///
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
     /// let minmax = input
     ///     .par_iter()
@@ -1728,12 +1533,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     /// # use paralight::prelude::*;
     /// use paralight::iter::MinMaxResult;
     ///
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = ["ccc", "aaaaa", "dd", "e", "bbbb"];
     ///
     /// let minmax = input.par_iter().with_thread_pool(&mut thread_pool).minmax();
@@ -1779,12 +1579,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let lhs = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
     /// let rhs = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
     /// let not_equal = (lhs.par_iter(), rhs.par_iter())
@@ -1796,12 +1591,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let lhs = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
     /// let rhs = [1, 2, 3, 42, 5, 6, 7, 8, 9, 10];
     /// let not_equal = (lhs.par_iter(), rhs.par_iter())
@@ -1816,12 +1606,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let lhs = [1.0, f64::NAN];
     /// let rhs = [1.0, f64::NAN];
     /// let not_equal = (lhs.par_iter(), rhs.par_iter())
@@ -1836,12 +1621,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let lhs: &[[i32; 2]] = &[[1, 2], [3, 4], [5, 6], [7, 8], [9, 10]];
     /// let rhs: &[&[i32]] = &[&[1, 2], &[3, 4], &[5, 6], &[7, 8], &[9, 10]];
     /// let not_equal = (lhs.par_iter(), rhs.par_iter())
@@ -1855,12 +1635,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let pairs: [(i32, i32); 0] = [];
     /// let ne_empty = pairs
     ///     .par_iter()
@@ -1884,12 +1659,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let lhs = [(1, 1.0), (2, 2.0), (3, 3.0), (4, 4.0), (5, 5.0)];
     /// let rhs = [(1, 6.0), (2, 7.0), (3, 8.0), (4, 9.0), (5, 10.0)];
     /// let not_equal = (lhs.par_iter(), rhs.par_iter())
@@ -1923,12 +1693,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let lhs = [(1, 1.0), (2, 2.0), (3, 3.0), (4, 4.0), (5, 5.0)];
     /// let rhs = [
     ///     (1, "Lorem"),
@@ -1982,12 +1747,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     /// use std::thread::sleep;
     /// use std::time::Duration;
     ///
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// (0..1_000_000)
     ///     .into_par_iter()
     ///     .with_thread_pool(&mut thread_pool)
@@ -2006,12 +1766,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     /// use std::thread::sleep;
     /// use std::time::Duration;
     ///
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// (0..1_000_000)
     ///     .into_par_iter()
     ///     .inspect(|&i| {
@@ -2042,12 +1797,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     /// ```
     /// # use paralight::prelude::*;
     /// # use std::cmp::Ordering;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let lhs = [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0];
     /// let rhs = [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0];
     /// let ordering = (lhs.par_iter(), rhs.par_iter())
@@ -2060,12 +1810,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     /// ```
     /// # use paralight::prelude::*;
     /// # use std::cmp::Ordering;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let lhs = [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0];
     /// let rhs = [10.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0];
     /// let ordering = (lhs.par_iter(), rhs.par_iter())
@@ -2077,12 +1822,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let lhs = [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, f64::NAN];
     /// let rhs = [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, f64::NAN];
     /// let ordering = (lhs.par_iter(), rhs.par_iter())
@@ -2095,12 +1835,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     /// ```
     /// # use paralight::prelude::*;
     /// # use std::cmp::Ordering;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let lhs = [2.0, f64::NAN, f64::NAN, f64::NAN, f64::NAN, f64::NAN];
     /// let rhs = [1.0, f64::NAN, f64::NAN, f64::NAN, f64::NAN, f64::NAN];
     /// let ordering = (lhs.par_iter(), rhs.par_iter())
@@ -2116,12 +1851,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     /// ```
     /// # use paralight::prelude::*;
     /// # use std::cmp::Ordering;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let pairs: [(f64, f64); 0] = [];
     /// let ordering = pairs
     ///     .par_iter()
@@ -2148,12 +1878,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     /// ```
     /// # use paralight::prelude::*;
     /// # use std::cmp::Ordering;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// /// Compare if one set is a subset of the other. Inputs must be sorted.
     /// fn compare_sets(&lhs: &&[i32], &rhs: &&[i32]) -> Option<Ordering> {
     ///     match (is_subset(lhs, rhs), is_subset(rhs, lhs)) {
@@ -2237,12 +1962,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     /// ```
     /// # use paralight::prelude::*;
     /// # use std::cmp::Ordering;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let lhs = [
     ///     (1.0, "Lorem"),
     ///     (2.0, "ipsum"),
@@ -2284,12 +2004,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     /// ```
     /// # use paralight::prelude::*;
     /// # use std::cmp::Ordering;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let lhs = [(1, 1.0), (2, 2.0), (3, 3.0), (4, f64::NAN), (5, 5.0)];
     /// let rhs = [
     ///     (5.0, "Lorem"),
@@ -2318,12 +2033,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
     /// let product = input
     ///     .par_iter()
@@ -2345,12 +2055,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
     /// let sum = input
     ///     .par_iter()
@@ -2374,12 +2079,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let sum = []
     ///     .par_iter()
     ///     .copied()
@@ -2400,12 +2100,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
     /// let sum = input
     ///     .par_iter()
@@ -2440,12 +2135,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = [Ok(1), Ok(2), Ok(3), Ok(4), Ok(5), Ok(6), Ok(7), Ok(8)];
     /// let collection: Result<Vec<Vec<i32>>, i32> = input
     ///     .par_iter()
@@ -2461,12 +2151,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = [Ok(1), Err(2), Ok(3), Err(4), Ok(5), Err(6), Ok(7), Err(8)];
     /// let collection: Result<Vec<Vec<i32>>, i32> = input
     ///     .par_iter()
@@ -2483,12 +2168,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     /// ```
     /// # use paralight::prelude::*;
     /// # use std::collections::HashSet;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = [Ok(1), Ok(2), Ok(3), Ok(4), Ok(5), Ok(6), Ok(7), Ok(8)];
     /// let collection: Result<Vec<HashSet<i32>>, i32> = input
     ///     .par_iter()
@@ -2545,12 +2225,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = [Ok(1), Ok(2), Ok(3), Ok(4), Ok(5), Ok(6), Ok(7), Ok(8)];
     /// let collection: Result<Vec<Vec<i32>>, i32> = input
     ///     .par_iter()
@@ -2566,12 +2241,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = [Ok(1), Err(2), Ok(3), Err(4), Ok(5), Err(6), Ok(7), Err(8)];
     /// let collection: Result<Vec<Vec<i32>>, i32> = input
     ///     .par_iter()
@@ -2588,12 +2258,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     /// ```
     /// # use paralight::prelude::*;
     /// # use std::collections::HashSet;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = [Ok(1), Ok(2), Ok(3), Ok(4), Ok(5), Ok(6), Ok(7), Ok(8)];
     /// let collection: Result<Vec<HashSet<i32>>, i32> = input
     ///     .par_iter()
@@ -2611,12 +2276,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = [Some(1), Some(2), Some(3), Some(4), Some(5), Some(6)];
     /// let collection: Option<Vec<Vec<i32>>> = input
     ///     .par_iter()
@@ -2632,12 +2292,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = [Some(1), None, Some(3), None, Some(5), None];
     /// let collection: Option<Vec<Vec<i32>>> = input
     ///     .par_iter()
@@ -2650,12 +2305,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     /// ```
     /// # use paralight::prelude::*;
     /// # use std::collections::HashSet;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = [Some(1), Some(2), Some(3), Some(4), Some(5), Some(6)];
     /// let collection: Option<Vec<HashSet<i32>>> = input
     ///     .par_iter()
@@ -2731,12 +2381,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input: [Result<i32, i32>; 8] = [Ok(1), Ok(2), Ok(3), Ok(4), Ok(5), Ok(6), Ok(7), Ok(8)];
     /// let collection: Result<Vec<Vec<i32>>, i32> = input
     ///     .par_iter()
@@ -2763,12 +2408,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = [Ok(1), Ok(2), Ok(3), Ok(4), Err(5), Ok(6), Ok(7), Ok(8)];
     /// let collection: Result<Vec<Vec<i32>>, i32> = input
     ///     .par_iter()
@@ -2842,12 +2482,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input: [Result<i32, i32>; 8] = [Ok(1), Ok(2), Ok(3), Ok(4), Ok(5), Ok(6), Ok(7), Ok(8)];
     /// let collection: Result<Vec<Vec<i32>>, i32> = input
     ///     .par_iter()
@@ -2874,12 +2509,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = [Ok(1), Ok(2), Ok(3), Ok(4), Err(5), Ok(6), Ok(7), Ok(8)];
     /// let collection: Result<Vec<Vec<i32>>, i32> = input
     ///     .par_iter()
@@ -2904,12 +2534,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = [Some(1), Some(2), Some(3), Some(4), Some(5), Some(6)];
     /// let collection: Option<Vec<Vec<i32>>> = input
     ///     .par_iter()
@@ -2936,12 +2561,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = [Some(1), Some(2), Some(3), Some(4), None, Some(6)];
     /// let collection: Option<Vec<Vec<i32>>> = input
     ///     .par_iter()
@@ -3012,12 +2632,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     /// # use paralight::prelude::*;
     /// # use std::collections::HashSet;
     /// # use std::sync::Mutex;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
     /// let set = Mutex::new(HashSet::new());
     /// let result = input
@@ -3038,12 +2653,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     /// # use paralight::prelude::*;
     /// # use std::collections::HashSet;
     /// # use std::sync::Mutex;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = [1, 1, 1, 1, 1, 6, 7, 8, 9, 10];
     /// let set = Mutex::new(HashSet::new());
     /// let result = input
@@ -3061,12 +2671,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
     /// let result = input
     ///     .par_iter()
@@ -3116,12 +2721,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     /// # use paralight::prelude::*;
     /// # use std::collections::HashSet;
     /// # use std::sync::Mutex;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
     /// let set = Mutex::new(HashSet::new());
     /// let result = input
@@ -3142,12 +2742,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     /// # use paralight::prelude::*;
     /// # use std::collections::HashSet;
     /// # use std::sync::Mutex;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = [1, 1, 1, 1, 1, 6, 7, 8, 9, 10];
     /// let set = Mutex::new(HashSet::new());
     /// let result = input
@@ -3165,12 +2760,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
     /// let result = input
     ///     .par_iter()
@@ -3185,12 +2775,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     /// # use paralight::prelude::*;
     /// # use std::collections::HashSet;
     /// # use std::sync::Mutex;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
     /// let set = Mutex::new(HashSet::new());
     /// let result = input
@@ -3211,12 +2796,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     /// # use paralight::prelude::*;
     /// # use std::collections::HashSet;
     /// # use std::sync::Mutex;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = [1, 1, 1, 1, 1, 6, 7, 8, 9, 10];
     /// let set = Mutex::new(HashSet::new());
     /// let result = input
@@ -3234,12 +2814,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
     /// let result = input
     ///     .par_iter()
@@ -3290,12 +2865,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// # use std::collections::HashSet;
     /// # use std::sync::Mutex;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let set = Mutex::new(HashSet::new());
     /// let result = (0..257)
     ///     .into_par_iter()
@@ -3361,12 +2931,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// # use std::collections::HashSet;
     /// # use std::sync::Mutex;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let set = Mutex::new(HashSet::new());
     /// let result = (0..257)
     ///     .into_par_iter()
@@ -3394,12 +2959,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// # use std::collections::HashSet;
     /// # use std::sync::Mutex;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let set = Mutex::new(HashSet::new());
     /// let result = (0..257)
     ///     .into_par_iter()
@@ -3459,12 +3019,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
     /// let sum = input
     ///     .par_iter()
@@ -3476,12 +3031,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = [1, 2, 3, 4, i32::MAX, 6, 7, 8, 9, 10];
     /// let sum = input
     ///     .par_iter()
@@ -3493,12 +3043,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let sum = []
     ///     .par_iter()
     ///     .copied()
@@ -3551,12 +3096,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
     /// let sum = input
     ///     .par_iter()
@@ -3568,12 +3108,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = [1, 2, 3, 4, i32::MAX, 6, 7, 8, 9, 10];
     /// let sum = input
     ///     .par_iter()
@@ -3585,12 +3120,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let sum = []
     ///     .par_iter()
     ///     .copied()
@@ -3603,12 +3133,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
     /// let sum = input
     ///     .par_iter()
@@ -3620,12 +3145,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let input = [1, 2, 3, 4, i32::MAX, 6, 7, 8, 9, 10];
     /// let sum = input
     ///     .par_iter()
@@ -3637,12 +3157,7 @@ pub trait ParallelIteratorExt: ParallelIterator {
     ///
     /// ```
     /// # use paralight::prelude::*;
-    /// # let mut thread_pool = ThreadPoolBuilder {
-    /// #     num_threads: ThreadCount::AvailableParallelism,
-    /// #     range_strategy: RangeStrategy::WorkStealing,
-    /// #     cpu_pinning: CpuPinningPolicy::No,
-    /// # }
-    /// # .build();
+    /// # let mut thread_pool = ThreadPoolBuilder::default().build();
     /// let sum = []
     ///     .par_iter()
     ///     .copied()
