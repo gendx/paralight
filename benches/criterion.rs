@@ -1,4 +1,4 @@
-// Copyright 2024 The Paralight Authors
+// Copyright 2024-2026 The Paralight Authors
 //
 // Licensed under the Apache License, Version 2.0 <LICENSE-APACHE or
 // https://www.apache.org/licenses/LICENSE-2.0> or the MIT license
@@ -65,6 +65,32 @@ fn add(c: &mut Criterion) {
     group.finish();
 }
 
+fn is_ascii(c: &mut Criterion) {
+    let mut group = c.benchmark_group("is_ascii");
+    for len in LENGTHS {
+        group.throughput(Throughput::Bytes((len * size_of::<u8>()) as u64));
+        group.bench_with_input(BenchmarkId::new("serial", len), len, serial::is_ascii);
+        for &num_threads in NUM_THREADS {
+            group.bench_with_input(
+                BenchmarkId::new(format!("rayon@{num_threads}"), len),
+                len,
+                |bencher, len| rayon::is_ascii(bencher, num_threads, len),
+            );
+            for (range_strategy, range_name) in [
+                (RangeStrategy::Fixed, "fixed"),
+                (RangeStrategy::WorkStealing, "work-stealing"),
+            ] {
+                group.bench_with_input(
+                    BenchmarkId::new(format!("paralight_{range_name}@{num_threads}"), len),
+                    len,
+                    |bencher, len| paralight::is_ascii(bencher, range_strategy, num_threads, len),
+                );
+            }
+        }
+    }
+    group.finish();
+}
+
 /// Baseline benchmarks using serial iterators (without any multi-threading
 /// involved).
 mod serial {
@@ -93,6 +119,12 @@ mod serial {
                 .zip(black_box(output_slice.iter_mut()))
                 .for_each(|((&a, &b), out)| *out = a + b)
         });
+    }
+
+    pub fn is_ascii(bencher: &mut Bencher, len: &usize) {
+        let input = (0..*len).map(|x| x as u8 & 0x7f).collect::<Vec<u8>>();
+        let input_slice = input.as_slice();
+        bencher.iter(|| black_box(input_slice).iter().fold(0, |x, y| x | y) & 0x80 == 0);
     }
 }
 
@@ -135,6 +167,25 @@ mod rayon {
                     .zip(black_box(right_slice))
                     .zip(black_box(output_slice.par_iter_mut()))
                     .for_each(|((&a, &b), out)| *out = a + b)
+            })
+        });
+    }
+
+    pub fn is_ascii(bencher: &mut Bencher, num_threads: usize, len: &usize) {
+        let input = (0..*len).map(|x| x as u8 & 0x7f).collect::<Vec<u8>>();
+        let input_slice = input.as_slice();
+        let thread_pool = rayon::ThreadPoolBuilder::new()
+            .num_threads(num_threads)
+            .build()
+            .unwrap();
+        thread_pool.install(|| {
+            bencher.iter(|| {
+                black_box(input_slice)
+                    .par_iter()
+                    .fold(|| 0, |x, y| x | y)
+                    .reduce(|| 0, |x, y| x | y)
+                    & 0x80
+                    == 0
             })
         });
     }
@@ -201,7 +252,32 @@ mod paralight {
                 .for_each(|(out, &a, &b)| *out = a + b)
         });
     }
+
+    pub fn is_ascii(
+        bencher: &mut Bencher,
+        range_strategy: RangeStrategy,
+        num_threads: usize,
+        len: &usize,
+    ) {
+        let input = (0..*len).map(|x| x as u8 & 0x7f).collect::<Vec<u8>>();
+        let input_slice = input.as_slice();
+        let mut thread_pool = ThreadPoolBuilder {
+            num_threads: ThreadCount::try_from(num_threads).unwrap(),
+            range_strategy,
+            cpu_pinning: CpuPinningPolicy::IfSupported,
+        }
+        .build();
+
+        bencher.iter(|| {
+            black_box(input_slice)
+                .par_iter()
+                .with_thread_pool(&mut thread_pool)
+                .fold_per_thread(|| 0, |x, y| x | y, |_| 0, |x, y| x | y)
+                & 0x80
+                == 0
+        });
+    }
 }
 
-criterion_group!(benches, sum, add);
+criterion_group!(benches, sum, add, is_ascii);
 criterion_main!(benches);

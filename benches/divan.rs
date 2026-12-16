@@ -1,4 +1,4 @@
-// Copyright 2024 The Paralight Authors
+// Copyright 2024-2026 The Paralight Authors
 //
 // Licensed under the Apache License, Version 2.0 <LICENSE-APACHE or
 // https://www.apache.org/licenses/LICENSE-2.0> or the MIT license
@@ -48,6 +48,15 @@ mod serial {
                     .zip(black_box(output_slice.iter_mut()))
                     .for_each(|((&a, &b), out)| *out = a + b)
             })
+    }
+
+    #[divan::bench(args = LENGTHS)]
+    fn is_ascii(bencher: Bencher, len: usize) {
+        let input = (0..len).map(|x| x as u8 & 0x7f).collect::<Vec<u8>>();
+        let input_slice = input.as_slice();
+        bencher
+            .counter(BytesCount::of_many::<u8>(len))
+            .bench_local(|| black_box(input_slice).iter().fold(0, |x, y| x | y) & 0x80 == 0)
     }
 }
 
@@ -103,6 +112,31 @@ mod rayon {
                         .zip(black_box(right_slice))
                         .zip(black_box(output_slice.par_iter_mut()))
                         .for_each(|((&a, &b), out)| *out = a + b)
+                })
+            });
+    }
+
+    #[divan::bench(consts = NUM_THREADS, args = LENGTHS)]
+    fn is_ascii_rayon<const NUM_THREADS: usize>(bencher: Bencher, len: usize) {
+        let input = (0..len).map(|x| x as u8 & 0x7f).collect::<Vec<u8>>();
+        let input_slice = input.as_slice();
+        let thread_pool = rayon::ThreadPoolBuilder::new()
+            .num_threads(NUM_THREADS)
+            .build()
+            .unwrap();
+        // Ideally we'd prefer to run bench_local() inside the Rayon thread
+        // pool, but that doesn't work because divan::Bencher isn't Send
+        // (and bench_local() consumes it).
+        bencher
+            .counter(BytesCount::of_many::<u8>(len))
+            .bench_local(|| {
+                thread_pool.install(|| {
+                    black_box(input_slice)
+                        .par_iter()
+                        .fold(|| 0, |x, y| x | y)
+                        .reduce(|| 0, |x, y| x | y)
+                        & 0x80
+                        == 0
                 })
             });
     }
@@ -190,6 +224,42 @@ mod paralight {
                     .zip_eq()
                     .with_thread_pool(&mut thread_pool)
                     .for_each(|(out, &a, &b)| *out = a + b)
+            });
+    }
+
+    #[divan::bench(consts = NUM_THREADS, args = LENGTHS)]
+    fn is_ascii_fixed<const NUM_THREADS: usize>(bencher: Bencher, len: usize) {
+        is_ascii_impl::<NUM_THREADS>(bencher, len, RangeStrategy::Fixed)
+    }
+
+    #[divan::bench(consts = NUM_THREADS, args = LENGTHS)]
+    fn is_ascii_work_stealing<const NUM_THREADS: usize>(bencher: Bencher, len: usize) {
+        is_ascii_impl::<NUM_THREADS>(bencher, len, RangeStrategy::WorkStealing)
+    }
+
+    fn is_ascii_impl<const NUM_THREADS: usize>(
+        bencher: Bencher,
+        len: usize,
+        range_strategy: RangeStrategy,
+    ) {
+        let input = (0..len).map(|x| x as u8 & 0x7f).collect::<Vec<u8>>();
+        let input_slice = input.as_slice();
+        let mut thread_pool = ThreadPoolBuilder {
+            num_threads: ThreadCount::try_from(NUM_THREADS).unwrap(),
+            range_strategy,
+            cpu_pinning: CpuPinningPolicy::IfSupported,
+        }
+        .build();
+
+        bencher
+            .counter(BytesCount::of_many::<u8>(len))
+            .bench_local(|| {
+                black_box(input_slice)
+                    .par_iter()
+                    .with_thread_pool(&mut thread_pool)
+                    .fold_per_thread(|| 0, |x, y| x | y, |_| 0, |x, y| x | y)
+                    & 0x80
+                    == 0
             });
     }
 }
