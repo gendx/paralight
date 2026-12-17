@@ -11,7 +11,7 @@ fn main() {
 }
 
 const NUM_THREADS: &[usize] = &[1, 2, 4, 8];
-const LENGTHS: &[usize] = &[1_000, 10_000, 100_000, 1_000_000, 10_000_000];
+const LENGTHS: &[usize] = &[0, 1, 10, 100, 1_000, 10_000, 100_000, 1_000_000, 10_000_000];
 
 /// Baseline benchmarks using serial iterators (without any multi-threading
 /// involved).
