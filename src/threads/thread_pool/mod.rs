@@ -159,9 +159,31 @@ unsafe impl GenericThreadPool for &mut ThreadPool {
         reduce: impl Fn(Output, Output) -> Output,
         cleanup: &(impl SourceCleanup + Sync),
     ) -> Output {
-        // Proof of the safety guarantees is deferred to the inner function.
-        self.inner
-            .upper_bounded_pipeline(input_len, init, process_item, finalize, reduce, cleanup)
+        if input_len <= 1 {
+            let mut accumulator = init();
+            for i in 0..input_len {
+                match process_item(accumulator, i) {
+                    ControlFlow::Continue(acc) => {
+                        accumulator = acc;
+                    }
+                    ControlFlow::Break(acc) => {
+                        accumulator = acc;
+                        break;
+                    }
+                };
+            }
+            finalize(accumulator)
+        } else {
+            // Proof of the safety guarantees is deferred to the inner function.
+            self.inner.upper_bounded_pipeline(
+                input_len,
+                init,
+                process_item,
+                finalize,
+                reduce,
+                cleanup,
+            )
+        }
     }
 
     fn iter_pipeline<Output, Accum: Send>(
@@ -171,8 +193,13 @@ unsafe impl GenericThreadPool for &mut ThreadPool {
         reduce: impl ExactSizeAccumulator<Accum, Output>,
         cleanup: &(impl SourceCleanup + Sync),
     ) -> Output {
-        // Proof of the safety guarantees is deferred to the inner function.
-        self.inner.iter_pipeline(input_len, accum, reduce, cleanup)
+        if input_len <= 1 {
+            let acc = accum.accumulate(0..input_len);
+            reduce.accumulate_exact(std::iter::once(acc))
+        } else {
+            // Proof of the safety guarantees is deferred to the inner function.
+            self.inner.iter_pipeline(input_len, accum, reduce, cleanup)
+        }
     }
 }
 
