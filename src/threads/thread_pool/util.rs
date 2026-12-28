@@ -6,7 +6,12 @@
 // option. This file may not be copied, modified, or distributed
 // except according to those terms.
 
+#[cfg(all(not(miri), target_os = "linux"))]
+use linux_futex::{Futex, Private};
 use std::ptr::NonNull;
+#[cfg(all(not(miri), target_os = "linux"))]
+use std::sync::atomic::Ordering;
+#[cfg(any(miri, not(target_os = "linux")))]
 use std::sync::{Condvar, Mutex, MutexGuard, PoisonError};
 
 /// Policy for threads to wait for more work.
@@ -31,12 +36,14 @@ pub enum SpinLoopPolicy {
 }
 
 /// An ergonomic wrapper around a [`Mutex`]-[`Condvar`] pair.
+#[cfg(any(miri, not(target_os = "linux")))]
 pub struct Status<T> {
     mutex: Mutex<T>,
     condvar: Condvar,
     spin_loop: SpinLoopPolicy,
 }
 
+#[cfg(any(miri, not(target_os = "linux")))]
 impl<T> Status<T> {
     /// Creates a new status initialized with the given value.
     pub fn new(t: T, spin_loop: SpinLoopPolicy) -> Self {
@@ -111,6 +118,84 @@ impl<T> Status<T> {
             Some(guard)
         } else {
             None
+        }
+    }
+}
+
+#[cfg(all(not(miri), target_os = "linux"))]
+pub struct FutexStatus {
+    futex: Futex<Private>,
+    spin_loop: SpinLoopPolicy,
+}
+
+#[cfg(all(not(miri), target_os = "linux"))]
+impl FutexStatus {
+    pub fn new(x: u32, spin_loop: SpinLoopPolicy) -> Self {
+        Self {
+            futex: Futex::new(x),
+            spin_loop,
+        }
+    }
+
+    pub fn store(&self, x: u32, ordering: Ordering) {
+        self.futex.value.store(x, ordering);
+    }
+
+    pub fn notify_one(&self, x: u32) {
+        self.futex.value.store(x, Ordering::Release);
+        self.futex.wake(1);
+    }
+
+    pub fn notify_all(&self, x: u32) {
+        self.futex.value.store(x, Ordering::Release);
+        // TODO: more precise upper bound?
+        self.futex.wake(i32::MAX);
+    }
+
+    pub fn wait_while(&self, mut predicate: impl FnMut(u32) -> bool) -> u32 {
+        let mut x = self.futex.value.load(Ordering::Acquire);
+        if !predicate(x) {
+            return x;
+        }
+
+        match self.spin_loop {
+            SpinLoopPolicy::NoSpin => (),
+            SpinLoopPolicy::Linear {
+                iterations,
+                multiplier,
+            } => {
+                for _ in 0..iterations {
+                    for _ in 0..multiplier {
+                        std::hint::spin_loop();
+                    }
+                    x = self.futex.value.load(Ordering::Acquire);
+                    if !predicate(x) {
+                        return x;
+                    }
+                }
+            }
+            SpinLoopPolicy::Exponential {
+                iterations,
+                multiplier,
+            } => {
+                for i in 0..iterations {
+                    for _ in 0..multiplier << i {
+                        std::hint::spin_loop();
+                    }
+                    x = self.futex.value.load(Ordering::Acquire);
+                    if !predicate(x) {
+                        return x;
+                    }
+                }
+            }
+        }
+
+        loop {
+            let _ = self.futex.wait(x);
+            x = self.futex.value.load(Ordering::Acquire);
+            if !predicate(x) {
+                return x;
+            }
         }
     }
 }

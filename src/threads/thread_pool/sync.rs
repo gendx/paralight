@@ -8,7 +8,11 @@
 
 //! Synchronization primitives
 
-use super::util::{DynLifetimeView, LifetimeParameterized, SpinLoopPolicy, Status};
+#[cfg(all(not(miri), target_os = "linux"))]
+use super::util::FutexStatus;
+#[cfg(any(miri, not(target_os = "linux")))]
+use super::util::Status;
+use super::util::{DynLifetimeView, LifetimeParameterized, SpinLoopPolicy};
 use crate::macros::{log_debug, log_error};
 use crossbeam_utils::CachePadded;
 use std::sync::atomic::{AtomicUsize, Ordering};
@@ -42,6 +46,17 @@ enum WorkerStatus {
     Finished,
 }
 
+#[cfg(all(not(miri), target_os = "linux"))]
+impl From<WorkerStatus> for u32 {
+    fn from(other: WorkerStatus) -> u32 {
+        match other {
+            WorkerStatus::Round(RoundColor::Blue) => 0,
+            WorkerStatus::Round(RoundColor::Red) => 1,
+            WorkerStatus::Finished => 2,
+        }
+    }
+}
+
 /// A 2-element enumeration to distinguish successive rounds. The "colors" are
 /// only illustrative.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -69,8 +84,14 @@ pub fn make_lending_group<T: LifetimeParameterized>(
     let shared_context = Arc::new(SharedContext {
         num_active_threads: CachePadded::new(AtomicUsize::new(0)),
         num_panicking_threads: CachePadded::new(AtomicUsize::new(0)),
+        #[cfg(any(miri, not(target_os = "linux")))]
         worker_status: Status::new(WorkerStatus::Round(round), spin_loop),
+        #[cfg(all(not(miri), target_os = "linux"))]
+        worker_status: FutexStatus::new(WorkerStatus::Round(round).into(), spin_loop),
+        #[cfg(any(miri, not(target_os = "linux")))]
         main_status: Status::new(MainStatus::Waiting, spin_loop),
+        #[cfg(all(not(miri), target_os = "linux"))]
+        main_status: FutexStatus::new(MainStatus::Waiting as u32, spin_loop),
         value: RwLock::new(DynLifetimeView::empty()),
     });
 
@@ -99,9 +120,15 @@ struct SharedContext<T: LifetimeParameterized> {
     /// Number of worker threads that panicked in the current round.
     num_panicking_threads: CachePadded<AtomicUsize>,
     /// Status of the worker threads.
+    #[cfg(any(miri, not(target_os = "linux")))]
     worker_status: Status<WorkerStatus>,
+    #[cfg(all(not(miri), target_os = "linux"))]
+    worker_status: FutexStatus,
     /// Status of the main thread.
+    #[cfg(any(miri, not(target_os = "linux")))]
     main_status: Status<MainStatus>,
+    #[cfg(all(not(miri), target_os = "linux"))]
+    main_status: FutexStatus,
     /// Value shared with the worker threads.
     value: RwLock<DynLifetimeView<T>>,
 }
@@ -135,19 +162,34 @@ impl<T: LifetimeParameterized> Lender<T> {
         self.shared_context.value.write().unwrap().set(value);
         log_debug!("[main thread, round {round:?}] Ready to compute a parallel pipeline.");
 
+        #[cfg(any(miri, not(target_os = "linux")))]
         self.shared_context
             .worker_status
             .notify_all(WorkerStatus::Round(round));
+        #[cfg(all(not(miri), target_os = "linux"))]
+        self.shared_context
+            .worker_status
+            .notify_all(WorkerStatus::Round(round).into());
 
         log_debug!(
             "[main thread, round {round:?}] Waiting for all threads to finish computing this pipeline."
         );
 
+        #[cfg(any(miri, not(target_os = "linux")))]
         let mut guard = self
             .shared_context
             .main_status
             .wait_while(|status| *status == MainStatus::Waiting);
+        #[cfg(any(miri, not(target_os = "linux")))]
         debug_assert_eq!(*guard, MainStatus::Ready);
+
+        #[cfg(all(not(miri), target_os = "linux"))]
+        let status = self
+            .shared_context
+            .main_status
+            .wait_while(|status| status == MainStatus::Waiting as u32);
+        #[cfg(all(not(miri), target_os = "linux"))]
+        debug_assert_eq!(status, MainStatus::Ready as u32);
 
         let num_panicking_threads = self
             .shared_context
@@ -160,8 +202,15 @@ impl<T: LifetimeParameterized> Lender<T> {
             panic!("{num_panicking_threads} worker thread(s) panicked!");
         }
 
-        *guard = MainStatus::Waiting;
-        drop(guard);
+        #[cfg(any(miri, not(target_os = "linux")))]
+        {
+            *guard = MainStatus::Waiting;
+            drop(guard);
+        }
+        #[cfg(all(not(miri), target_os = "linux"))]
+        self.shared_context
+            .main_status
+            .store(MainStatus::Waiting as u32, Ordering::Relaxed);
 
         log_debug!(
             "[main thread, round {round:?}] All threads have now finished computing this pipeline."
@@ -175,9 +224,14 @@ impl<T: LifetimeParameterized> Lender<T> {
     /// Notify the worker threads to exit.
     pub fn finish_workers(&mut self) {
         log_debug!("[main thread] Notifying threads to finish...");
+        #[cfg(any(miri, not(target_os = "linux")))]
         self.shared_context
             .worker_status
             .notify_all(WorkerStatus::Finished);
+        #[cfg(all(not(miri), target_os = "linux"))]
+        self.shared_context
+            .worker_status
+            .notify_all(WorkerStatus::Finished.into());
     }
 }
 
@@ -202,6 +256,8 @@ impl<T: LifetimeParameterized> Borrower<T> {
     /// - If the main thread calls [`Lender::finish_workers()`], this returns
     ///   [`WorkerState::Finished`] and doesn't run `f`.
     pub fn borrow(&mut self, f: impl FnOnce(&T::T<'_>)) -> WorkerState {
+        #[cfg(all(not(miri), target_os = "linux"))]
+        let other_round = self.round;
         self.round.toggle();
         let round = self.round;
 
@@ -210,6 +266,7 @@ impl<T: LifetimeParameterized> Borrower<T> {
             self.id
         );
 
+        #[cfg(any(miri, not(target_os = "linux")))]
         let worker_status: WorkerStatus =
             *self
                 .shared_context
@@ -218,6 +275,21 @@ impl<T: LifetimeParameterized> Borrower<T> {
                     WorkerStatus::Finished => false,
                     WorkerStatus::Round(r) => *r != round,
                 });
+        #[cfg(all(not(miri), target_os = "linux"))]
+        let worker_status = self
+            .shared_context
+            .worker_status
+            .wait_while(|status| status == WorkerStatus::Round(other_round).into());
+        #[cfg(all(not(miri), target_os = "linux"))]
+        let worker_status = if worker_status == WorkerStatus::Finished.into() {
+            WorkerStatus::Finished
+        } else if worker_status == WorkerStatus::Round(RoundColor::Blue).into() {
+            WorkerStatus::Round(RoundColor::Blue)
+        } else if worker_status == WorkerStatus::Round(RoundColor::Red).into() {
+            WorkerStatus::Round(RoundColor::Red)
+        } else {
+            unreachable!()
+        };
         match worker_status {
             WorkerStatus::Finished => {
                 log_debug!(
@@ -316,6 +388,11 @@ impl<T: LifetimeParameterized> Drop for Notifier<'_, T> {
                 self.id
             );
 
+            #[cfg(all(not(miri), target_os = "linux"))]
+            self.shared_context
+                .main_status
+                .notify_one(MainStatus::Ready as u32);
+            #[cfg(any(miri, not(target_os = "linux")))]
             match self
                 .shared_context
                 .main_status
