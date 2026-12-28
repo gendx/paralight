@@ -1,4 +1,4 @@
-// Copyright 2025 The Paralight Authors
+// Copyright 2025-2026 The Paralight Authors
 //
 // Licensed under the Apache License, Version 2.0 <LICENSE-APACHE or
 // https://www.apache.org/licenses/LICENSE-2.0> or the MIT license
@@ -17,7 +17,7 @@ mod thread_pool;
 pub use rayon::RayonThreadPool;
 use std::num::NonZeroUsize;
 #[cfg(feature = "default-thread-pool")]
-pub use thread_pool::{CpuPinningPolicy, ThreadPool, ThreadPoolBuilder};
+pub use thread_pool::{CpuPinningPolicy, SpinLoopPolicy, ThreadPool, ThreadPoolBuilder};
 
 /// Number of threads to spawn in a thread pool.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

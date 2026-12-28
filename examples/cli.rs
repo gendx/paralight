@@ -247,6 +247,7 @@ fn dispatch_paralight(cli: Cli) {
             RangeStrategyCli::WorkStealing => RangeStrategy::WorkStealing,
         },
         cpu_pinning: CpuPinningPolicy::IfSupported,
+        spin_loop: SpinLoopPolicy::NoSpin,
     }
     .build();
 

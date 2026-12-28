@@ -1,4 +1,4 @@
-// Copyright 2024-2025 The Paralight Authors
+// Copyright 2024-2026 The Paralight Authors
 //
 // Licensed under the Apache License, Version 2.0 <LICENSE-APACHE or
 // https://www.apache.org/licenses/LICENSE-2.0> or the MIT license
@@ -9,18 +9,41 @@
 use std::ptr::NonNull;
 use std::sync::{Condvar, Mutex, MutexGuard, PoisonError};
 
+/// Policy for threads to wait for more work.
+#[derive(Clone, Copy)]
+pub enum SpinLoopPolicy {
+    /// No spin loop.
+    NoSpin,
+    /// Linear spin loop.
+    Linear {
+        /// Number of loop iterations.
+        iterations: usize,
+        /// Number of spins in each iteration.
+        multiplier: usize,
+    },
+    /// Exponential back-off spin loop (doubling at each iteration).
+    Exponential {
+        /// Number of loop iterations.
+        iterations: usize,
+        /// Number of spins in the first iteration.
+        multiplier: usize,
+    },
+}
+
 /// An ergonomic wrapper around a [`Mutex`]-[`Condvar`] pair.
 pub struct Status<T> {
     mutex: Mutex<T>,
     condvar: Condvar,
+    spin_loop: SpinLoopPolicy,
 }
 
 impl<T> Status<T> {
     /// Creates a new status initialized with the given value.
-    pub fn new(t: T) -> Self {
+    pub fn new(t: T, spin_loop: SpinLoopPolicy) -> Self {
         Self {
             mutex: Mutex::new(t),
             condvar: Condvar::new(),
+            spin_loop,
         }
     }
 
@@ -44,10 +67,51 @@ impl<T> Status<T> {
     ///
     /// This returns a [`MutexGuard`], allowing to further inspect or modify the
     /// status.
-    pub fn wait_while(&self, predicate: impl FnMut(&mut T) -> bool) -> MutexGuard<'_, T> {
+    pub fn wait_while(&self, mut predicate: impl FnMut(&mut T) -> bool) -> MutexGuard<'_, T> {
+        match self.spin_loop {
+            SpinLoopPolicy::NoSpin => (),
+            SpinLoopPolicy::Linear {
+                iterations,
+                multiplier,
+            } => {
+                for _ in 0..iterations {
+                    if let Some(guard) = self.try_lock_unless(&mut predicate) {
+                        return guard;
+                    }
+                    for _ in 0..multiplier {
+                        std::hint::spin_loop();
+                    }
+                }
+            }
+            SpinLoopPolicy::Exponential {
+                iterations,
+                multiplier,
+            } => {
+                for i in 0..iterations {
+                    if let Some(guard) = self.try_lock_unless(&mut predicate) {
+                        return guard;
+                    }
+                    for _ in 0..multiplier << i {
+                        std::hint::spin_loop();
+                    }
+                }
+            }
+        }
         self.condvar
             .wait_while(self.mutex.lock().unwrap(), predicate)
             .unwrap()
+    }
+
+    fn try_lock_unless(
+        &self,
+        predicate: &mut impl FnMut(&mut T) -> bool,
+    ) -> Option<MutexGuard<'_, T>> {
+        let mut guard = self.mutex.try_lock().ok()?;
+        if !predicate(&mut guard) {
+            Some(guard)
+        } else {
+            None
+        }
     }
 }
 

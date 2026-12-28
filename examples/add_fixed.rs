@@ -17,6 +17,7 @@ fn main() {
         num_threads: ThreadCount::AvailableParallelism,
         range_strategy: RangeStrategy::Fixed,
         cpu_pinning: CpuPinningPolicy::IfSupported,
+        spin_loop: SpinLoopPolicy::NoSpin,
     }
     .build();
 

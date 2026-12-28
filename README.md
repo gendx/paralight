@@ -29,6 +29,7 @@ let mut thread_pool = ThreadPoolBuilder {
     num_threads: ThreadCount::AvailableParallelism,
     range_strategy: RangeStrategy::WorkStealing,
     cpu_pinning: CpuPinningPolicy::No,
+    spin_loop: SpinLoopPolicy::NoSpin,
 }
 .build();
 

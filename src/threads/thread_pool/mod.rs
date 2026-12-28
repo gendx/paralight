@@ -21,6 +21,7 @@ use crate::macros::{log_debug, log_error, log_warn};
 use crossbeam_utils::CachePadded;
 use sync::{Borrower, Lender, WorkerState, make_lending_group};
 use util::LifetimeParameterized;
+pub use util::SpinLoopPolicy;
 // Platforms that support `libc::sched_setaffinity()`.
 #[cfg(all(
     not(miri),
@@ -68,6 +69,8 @@ pub struct ThreadPoolBuilder {
     pub range_strategy: RangeStrategy,
     /// Policy to pin worker threads to CPUs.
     pub cpu_pinning: CpuPinningPolicy,
+    /// Policy for threads to spin loop when waiting for more work.
+    pub spin_loop: SpinLoopPolicy,
 }
 
 impl Default for ThreadPoolBuilder {
@@ -76,6 +79,7 @@ impl Default for ThreadPoolBuilder {
             num_threads: ThreadCount::AvailableParallelism,
             range_strategy: RangeStrategy::WorkStealing,
             cpu_pinning: CpuPinningPolicy::No,
+            spin_loop: SpinLoopPolicy::NoSpin,
         }
     }
 }
@@ -99,6 +103,12 @@ impl ThreadPoolBuilder {
         self
     }
 
+    /// Sets the spin loop policy.
+    pub fn spin_loop(mut self, spin_loop: SpinLoopPolicy) -> Self {
+        self.spin_loop = spin_loop;
+        self
+    }
+
     /// Spawns a thread pool.
     ///
     /// ```
@@ -107,6 +117,7 @@ impl ThreadPoolBuilder {
     ///     num_threads: ThreadCount::AvailableParallelism,
     ///     range_strategy: RangeStrategy::WorkStealing,
     ///     cpu_pinning: CpuPinningPolicy::No,
+    ///     spin_loop: SpinLoopPolicy::NoSpin,
     /// };
     /// let mut thread_pool = pool_builder.build();
     ///
@@ -220,11 +231,13 @@ impl ThreadPoolEnum {
                 num_threads,
                 FixedRangeFactory::new(num_threads),
                 builder.cpu_pinning,
+                builder.spin_loop,
             )),
             RangeStrategy::WorkStealing => ThreadPoolEnum::WorkStealing(ThreadPoolImpl::new(
                 num_threads,
                 WorkStealingRangeFactory::new(num_threads),
                 builder.cpu_pinning,
+                builder.spin_loop,
             )),
         }
     }
@@ -330,11 +343,16 @@ struct WorkerThreadHandle {
 
 impl<F: RangeFactory> ThreadPoolImpl<F> {
     /// Creates a new thread pool using the given parameters.
-    fn new(num_threads: usize, range_factory: F, cpu_pinning: CpuPinningPolicy) -> Self
+    fn new(
+        num_threads: usize,
+        range_factory: F,
+        cpu_pinning: CpuPinningPolicy,
+        spin_loop: SpinLoopPolicy,
+    ) -> Self
     where
         F::Range: Send + 'static,
     {
-        let (lender, borrowers) = make_lending_group(num_threads);
+        let (lender, borrowers) = make_lending_group(num_threads, spin_loop);
 
         #[cfg(any(
             miri,

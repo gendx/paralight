@@ -53,7 +53,7 @@ pub mod prelude {
     #[cfg(feature = "rayon")]
     pub use crate::threads::RayonThreadPool;
     #[cfg(feature = "default-thread-pool")]
-    pub use crate::threads::{CpuPinningPolicy, ThreadPool, ThreadPoolBuilder};
+    pub use crate::threads::{CpuPinningPolicy, SpinLoopPolicy, ThreadPool, ThreadPoolBuilder};
     #[cfg(any(feature = "rayon", feature = "default-thread-pool"))]
     pub use crate::threads::{RangeStrategy, ThreadCount};
 }

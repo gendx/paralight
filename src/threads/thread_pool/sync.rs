@@ -1,4 +1,4 @@
-// Copyright 2024 The Paralight Authors
+// Copyright 2024-2026 The Paralight Authors
 //
 // Licensed under the Apache License, Version 2.0 <LICENSE-APACHE or
 // https://www.apache.org/licenses/LICENSE-2.0> or the MIT license
@@ -8,7 +8,7 @@
 
 //! Synchronization primitives
 
-use super::util::{DynLifetimeView, LifetimeParameterized, Status};
+use super::util::{DynLifetimeView, LifetimeParameterized, SpinLoopPolicy, Status};
 use crate::macros::{log_debug, log_error};
 use crossbeam_utils::CachePadded;
 use std::sync::atomic::{AtomicUsize, Ordering};
@@ -63,13 +63,14 @@ impl RoundColor {
 /// Create a [`Lender`] paired with `num_threads` [`Borrower`]s.
 pub fn make_lending_group<T: LifetimeParameterized>(
     num_threads: usize,
+    spin_loop: SpinLoopPolicy,
 ) -> (Lender<T>, Box<[Borrower<T>]>) {
     let round = RoundColor::Blue;
     let shared_context = Arc::new(SharedContext {
         num_active_threads: CachePadded::new(AtomicUsize::new(0)),
         num_panicking_threads: CachePadded::new(AtomicUsize::new(0)),
-        worker_status: Status::new(WorkerStatus::Round(round)),
-        main_status: Status::new(MainStatus::Waiting),
+        worker_status: Status::new(WorkerStatus::Round(round), spin_loop),
+        main_status: Status::new(MainStatus::Waiting, spin_loop),
         value: RwLock::new(DynLifetimeView::empty()),
     });
 

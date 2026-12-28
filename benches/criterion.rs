@@ -209,6 +209,7 @@ mod paralight {
             num_threads: ThreadCount::try_from(num_threads).unwrap(),
             range_strategy,
             cpu_pinning: CpuPinningPolicy::IfSupported,
+            spin_loop: SpinLoopPolicy::NoSpin,
         }
         .build();
 
@@ -238,6 +239,7 @@ mod paralight {
             num_threads: ThreadCount::try_from(num_threads).unwrap(),
             range_strategy,
             cpu_pinning: CpuPinningPolicy::IfSupported,
+            spin_loop: SpinLoopPolicy::NoSpin,
         }
         .build();
 
@@ -265,6 +267,7 @@ mod paralight {
             num_threads: ThreadCount::try_from(num_threads).unwrap(),
             range_strategy,
             cpu_pinning: CpuPinningPolicy::IfSupported,
+            spin_loop: SpinLoopPolicy::NoSpin,
         }
         .build();
 
