@@ -225,17 +225,16 @@ impl ThreadPoolEnum {
     /// Creates a new thread pool using the given parameters.
     fn new(builder: &ThreadPoolBuilder) -> Self {
         let num_threads: NonZeroUsize = builder.num_threads.count();
-        let num_threads: usize = num_threads.into();
         match builder.range_strategy {
             RangeStrategy::Fixed => ThreadPoolEnum::Fixed(ThreadPoolImpl::new(
                 num_threads,
-                FixedRangeFactory::new(num_threads),
+                FixedRangeFactory::new(num_threads.into()),
                 builder.cpu_pinning,
                 builder.spin_loop,
             )),
             RangeStrategy::WorkStealing => ThreadPoolEnum::WorkStealing(ThreadPoolImpl::new(
                 num_threads,
-                WorkStealingRangeFactory::new(num_threads),
+                WorkStealingRangeFactory::new(num_threads.into()),
                 builder.cpu_pinning,
                 builder.spin_loop,
             )),
@@ -327,6 +326,8 @@ impl ThreadPoolEnum {
 /// Underlying [`ThreadPool`] implementation, specialized to a
 /// [`RangeStrategy`].
 struct ThreadPoolImpl<F: RangeFactory> {
+    /// Number of worker threads in the pool.
+    num_threads: NonZeroUsize,
     /// Handles to all the worker threads in the pool.
     threads: Box<[WorkerThreadHandle]>,
     /// Orchestrator for the work ranges distributed to the threads.
@@ -344,7 +345,7 @@ struct WorkerThreadHandle {
 impl<F: RangeFactory> ThreadPoolImpl<F> {
     /// Creates a new thread pool using the given parameters.
     fn new(
-        num_threads: usize,
+        num_threads: NonZeroUsize,
         range_factory: F,
         cpu_pinning: CpuPinningPolicy,
         spin_loop: SpinLoopPolicy,
@@ -472,6 +473,7 @@ impl<F: RangeFactory> ThreadPoolImpl<F> {
         log_debug!("[main thread] Spawned threads");
 
         Self {
+            num_threads,
             threads,
             range_orchestrator: range_factory.orchestrator(),
             pipeline: lender,
@@ -481,7 +483,7 @@ impl<F: RangeFactory> ThreadPoolImpl<F> {
     /// Returns the number of worker threads that have been spawned in this
     /// thread pool.
     fn num_threads(&self) -> NonZeroUsize {
-        self.threads.len().try_into().unwrap()
+        self.num_threads
     }
 
     /// Processes an input of the given length in parallel and returns the
@@ -513,7 +515,7 @@ impl<F: RangeFactory> ThreadPoolImpl<F> {
         // worker thread's range.
         self.range_orchestrator.reset_ranges(input_len);
 
-        let num_threads = self.threads.len();
+        let num_threads = self.num_threads().get();
         let outputs = (0..num_threads)
             .map(|_| Mutex::new(None))
             .collect::<Arc<[_]>>();
@@ -558,7 +560,7 @@ impl<F: RangeFactory> ThreadPoolImpl<F> {
         // thread's range.
         self.range_orchestrator.reset_ranges(input_len);
 
-        let num_threads = self.threads.len();
+        let num_threads = self.num_threads().get();
         let outputs = (0..num_threads)
             .map(|_| Mutex::new(None))
             .collect::<Arc<[_]>>();

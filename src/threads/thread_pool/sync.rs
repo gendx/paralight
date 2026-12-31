@@ -11,6 +11,7 @@
 use super::util::{DynLifetimeView, LifetimeParameterized, SpinLoopPolicy, Status};
 use crate::macros::{log_debug, log_error};
 use crossbeam_utils::CachePadded;
+use std::num::NonZeroUsize;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, RwLock};
 
@@ -62,7 +63,7 @@ impl RoundColor {
 
 /// Create a [`Lender`] paired with `num_threads` [`Borrower`]s.
 pub fn make_lending_group<T: LifetimeParameterized>(
-    num_threads: usize,
+    num_threads: NonZeroUsize,
     spin_loop: SpinLoopPolicy,
 ) -> (Lender<T>, Box<[Borrower<T>]>) {
     let round = RoundColor::Blue;
@@ -74,6 +75,7 @@ pub fn make_lending_group<T: LifetimeParameterized>(
         value: RwLock::new(DynLifetimeView::empty()),
     });
 
+    let num_threads: usize = num_threads.into();
     let borrowers = (0..num_threads)
         .map(|_id| Borrower {
             #[cfg(feature = "log")]
