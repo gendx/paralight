@@ -85,15 +85,16 @@ impl<T> Status<T> {
             }
             SpinLoopPolicy::Exponential {
                 iterations,
-                multiplier,
+                mut multiplier,
             } => {
-                for i in 0..iterations {
+                for _ in 0..iterations {
                     if let Some(guard) = self.try_lock_unless(&mut predicate) {
                         return guard;
                     }
-                    for _ in 0..multiplier << i {
+                    for _ in 0..multiplier {
                         std::hint::spin_loop();
                     }
+                    multiplier = multiplier.saturating_mul(2);
                 }
             }
         }
