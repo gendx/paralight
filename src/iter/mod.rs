@@ -105,7 +105,7 @@ pub unsafe trait GenericThreadPool {
     /// - the indices passed to `process_item()` are in `0..input_len`,
     /// - the ranges passed to `cleanup.cleanup_item_range()` are included in
     ///   `0..input_len`,
-    /// - each index in `0..inner_len` is passed exactly once in calls to
+    /// - each index in `0..input_len` is passed exactly once in calls to
     ///   `process_item()` and `cleanup.cleanup_item_range()`.
     fn upper_bounded_pipeline<Output: Send, Accum>(
         self,
@@ -126,7 +126,7 @@ pub unsafe trait GenericThreadPool {
     /// - the indices passed to `accum.accumulate()` are in `0..input_len`,
     /// - the ranges passed to `cleanup.cleanup_item_range()` are included in
     ///   `0..input_len`,
-    /// - each index in `0..inner_len` is passed exactly once in calls to
+    /// - each index in `0..input_len` is passed exactly once in calls to
     ///   `accum.accumulate()` and `cleanup.cleanup_item_range()`.
     fn iter_pipeline<Output, Accum: Send>(
         self,
