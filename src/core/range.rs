@@ -9,6 +9,7 @@
 use crate::macros::log_debug;
 #[cfg(feature = "log_parallelism")]
 use crate::macros::{log_info, log_trace};
+use crate::util::Divider;
 use crossbeam_utils::CachePadded;
 #[cfg(feature = "nightly")]
 use std::hint::cold_path; // TODO(MSRV >= 1.95.0): always import.
@@ -109,8 +110,8 @@ pub trait SkipIterator {
 
 /// A factory that hands out a fixed range to each thread, without any stealing.
 pub struct FixedRangeFactory {
-    /// Number of threads that iterate.
-    num_threads: usize,
+    /// Divider by the total number of threads that iterate.
+    num_threads: Divider<usize>,
     /// Total number of elements in the current range.
     num_elements: Arc<AtomicUsize>,
 }
@@ -144,7 +145,7 @@ impl RangeFactory for FixedRangeFactory {
 
     fn new(num_threads: usize) -> Self {
         Self {
-            num_threads,
+            num_threads: Divider::new(num_threads).unwrap(),
             num_elements: Arc::new(AtomicUsize::new(0)),
         }
     }
@@ -180,8 +181,8 @@ impl RangeOrchestrator for FixedRangeOrchestrator {
 pub struct FixedRange {
     /// Index of the thread that owns this range.
     id: usize,
-    /// Total number of threads.
-    num_threads: usize,
+    /// Divider by the total number of threads.
+    num_threads: Divider<usize>,
     /// Total number of elements.
     num_elements: Arc<AtomicUsize>,
 }
@@ -189,8 +190,10 @@ pub struct FixedRange {
 impl FixedRange {
     fn range(&self) -> std::ops::Range<usize> {
         let num_elements = self.num_elements.load(Ordering::Relaxed);
-        let start = (self.id * num_elements) / self.num_threads;
-        let end = ((self.id + 1) * num_elements) / self.num_threads;
+        let (q, r) = self.num_threads.div_rem(num_elements);
+        let start = self.id * q + r.min(self.id);
+        let end = (self.id + 1) * q + r.min(self.id + 1);
+        debug_assert!(start <= end);
         start..end
     }
 }
@@ -1079,21 +1082,45 @@ mod test {
         let factory = FixedRangeFactory::new(4);
         let ranges: [_; 4] = std::array::from_fn(|i| factory.range(i));
         factory.orchestrator().reset_ranges(200);
-        assert_eq!(ranges[0].iter(), 0..50);
-        assert_eq!(ranges[1].iter(), 50..100);
-        assert_eq!(ranges[2].iter(), 100..150);
-        assert_eq!(ranges[3].iter(), 150..200);
+        assert_eq!(
+            ranges.each_ref().map(|r| r.iter()),
+            [0..50, 50..100, 100..150, 150..200]
+        );
+        assert_eq!(ranges.map(|r| r.iter().len()), [50; 4]);
 
         let factory = FixedRangeFactory::new(7);
         let ranges: [_; 7] = std::array::from_fn(|i| factory.range(i));
         factory.orchestrator().reset_ranges(100);
-        assert_eq!(ranges[0].iter(), 0..14);
-        assert_eq!(ranges[1].iter(), 14..28);
-        assert_eq!(ranges[2].iter(), 28..42);
-        assert_eq!(ranges[3].iter(), 42..57);
-        assert_eq!(ranges[4].iter(), 57..71);
-        assert_eq!(ranges[5].iter(), 71..85);
-        assert_eq!(ranges[6].iter(), 85..100);
+        assert_eq!(
+            ranges.each_ref().map(|r| r.iter()),
+            [0..15, 15..30, 30..44, 44..58, 58..72, 72..86, 86..100]
+        );
+        assert_eq!(ranges.map(|r| r.iter().len()), [15, 15, 14, 14, 14, 14, 14]);
+    }
+
+    #[test]
+    fn test_fixed_range_factory_many_items() {
+        let factory = FixedRangeFactory::new(4);
+        let ranges: [_; 4] = std::array::from_fn(|i| factory.range(i));
+        factory.orchestrator().reset_ranges(usize::MAX);
+        assert_eq!(
+            ranges.each_ref().map(|r| r.iter()),
+            [
+                0..1 << (usize::BITS - 2),
+                1 << (usize::BITS - 2)..2 << (usize::BITS - 2),
+                2 << (usize::BITS - 2)..3 << (usize::BITS - 2),
+                3 << (usize::BITS - 2)..usize::MAX,
+            ]
+        );
+        assert_eq!(
+            ranges.map(|r| r.iter().len()),
+            [
+                1 << (usize::BITS - 2),
+                1 << (usize::BITS - 2),
+                1 << (usize::BITS - 2),
+                (1 << (usize::BITS - 2)) - 1,
+            ]
+        );
     }
 
     #[test]
